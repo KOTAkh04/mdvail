@@ -1,5 +1,7 @@
 # MindEase
 
+[![CI](https://github.com/KOTAkh04/stunning-octo-parakeet/actions/workflows/ci.yml/badge.svg)](https://github.com/KOTAkh04/stunning-octo-parakeet/actions/workflows/ci.yml)
+
 **An AI-assisted therapy recommendation platform that organizations offer their people as a wellness benefit.**
 
 Members do a two-minute wellbeing check-in (mood, the PHQ-2 and GAD-2 screening questions, and a few words about how they feel). A recommendation agent analyses it with the person's recent history and decides the next step: a self-care plan, a suggestion or recommendation to see a therapist (with matched, verified therapists), or urgent help with crisis helplines. Members book online sessions paid from their employer's allowance, and every session is tracked with notes and a member-controlled health history. HR sees only anonymous, k-anonymised trends.
