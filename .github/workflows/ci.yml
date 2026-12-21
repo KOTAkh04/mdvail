@@ -33,3 +33,10 @@ jobs:
       - name: Test and package backend
         working-directory: backend
         run: mvn -B verify
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the production image (same Dockerfile Render uses)
+        run: docker build -t mindease:ci .

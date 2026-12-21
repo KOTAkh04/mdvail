@@ -50,6 +50,10 @@ cp .env.example .env   # fill in the secrets
 docker compose up --build
 ```
 
+### Deploy online for free
+
+Render + TiDB Cloud free tiers, with `render.yaml` included: see [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ### Tests
 
 ```bash
