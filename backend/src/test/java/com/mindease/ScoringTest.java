@@ -21,7 +21,12 @@ class ScoringTest {
                 "everyone would be better off dead without me", "I don't want to live anymore", "suicidal thoughts again")) {
             assertThat(safety.isCrisis(s)).as(s).isTrue();
         }
-        for (String s : List.of("this deadline is killing me", "I'm dying to see the movie", "work was hard today", "")) {
+        for (String s : List.of("mujhe ab jeena nahi chahti", "sach mein marna chahta hoon", "khudkushi ka khayal aata hai",
+                "naaku chanipovalani undi", "inka brathakalani ledu", "मैं मरना चाहता हूँ", "आत्महत्या के विचार", "నాకు చనిపోవాలని ఉంది")) {
+            assertThat(safety.isCrisis(s)).as(s).isTrue();
+        }
+        for (String s : List.of("aaj kaam bahut tha, thak gaya", "exam ki tension hai", "chala pani undi ivvala", "मुझे नींद नहीं आती",
+                "this deadline is killing me", "I'm dying to see the movie", "work was hard today", "")) {
             assertThat(safety.isCrisis(s)).as(s).isFalse();
         }
     }

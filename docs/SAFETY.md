@@ -10,7 +10,7 @@ MindEase handles people who may be in distress. These are the design rules, and 
 4. **Bias toward false alarms.** Patterns are broad. A false alarm shows helplines unnecessarily; a missed crisis could cost a life.
 5. **No diagnosis, no medication.** The AI is instructed never to diagnose or mention medication, and the UI labels all output as self-help.
 6. **Employers never see risk.** Crisis events are never in organization reports, and every org number needs at least 5 people.
-7. **Rate limit.** At most 10 check-ins per person per day.
+7. **Rate limits.** At most 10 check-ins per person per day; logins locked for 15 minutes after 5 failures per account or 20 per IP.
 
 ## Scoring
 
@@ -28,7 +28,8 @@ Tier -> action: LOW = self-care; MODERATE = suggest therapy; HIGH = recommend th
 ## Before real users
 
 - [ ] A licensed clinical psychologist or psychiatrist reviews the crisis patterns, thresholds, fixed crisis message and self-care texts.
-- [ ] Test the crisis screen with Hindi, Telugu and Hinglish phrasings and add patterns.
+- [x] First Hindi, Telugu, Hinglish and romanized Telugu crisis phrases added and tested (`ScoringTest`).
+- [ ] Native speakers review and extend those phrases; add other languages your members use.
 - [ ] Decide the protocol when a Therapist learns of imminent risk (documented in Therapist onboarding).
 - [ ] Replace the fictional demo therapists with verified real ones (`MINDEASE_SEED_DEMO=false`).
 - [ ] Lawyer reviews Terms and Privacy Policy; fill in company, grievance officer, hosting region.

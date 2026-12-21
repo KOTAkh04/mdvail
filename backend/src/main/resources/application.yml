@@ -15,6 +15,8 @@ spring:
 
 server:
   port: ${PORT:8080}
+  # Trust X-Forwarded-* from the hosting proxy so login throttling sees real client IPs.
+  forward-headers-strategy: framework
   error:
     include-message: never
 

@@ -17,11 +17,13 @@ public class AuthController {
     private final AuthService auth;
     private final TokenService tokens;
     private final CurrentUser current;
+    private final com.mindease.security.LoginThrottle throttle;
 
-    public AuthController(AuthService auth, TokenService tokens, CurrentUser current) {
+    public AuthController(AuthService auth, TokenService tokens, CurrentUser current, com.mindease.security.LoginThrottle throttle) {
         this.auth = auth;
         this.tokens = tokens;
         this.current = current;
+        this.throttle = throttle;
     }
 
     public record ConsentIn(boolean acceptTerms, boolean confirmAdult, boolean consentHealthData) {
@@ -62,8 +64,20 @@ public class AuthController {
     }
 
     @PostMapping("/auth/login")
-    public Map<String, Object> login(@Valid @RequestBody LoginIn in) {
-        return session(auth.login(in.email(), in.password()));
+    public Map<String, Object> login(@Valid @RequestBody LoginIn in, jakarta.servlet.http.HttpServletRequest req) {
+        String email = in.email().trim().toLowerCase(java.util.Locale.ROOT);
+        String ip = req.getRemoteAddr();
+        if (throttle.isBlocked(email, ip)) {
+            throw ApiException.tooMany("Too many failed attempts. Please wait 15 minutes and try again.");
+        }
+        try {
+            User u = auth.login(email, in.password());
+            throttle.recordSuccess(email);
+            return session(u);
+        } catch (ApiException e) {
+            throttle.recordFailure(email, ip);
+            throw e;
+        }
     }
 
     @GetMapping("/me")

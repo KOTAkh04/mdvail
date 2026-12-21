@@ -195,6 +195,9 @@ class FlowTest {
 
     @Test @Order(9)
     void unauthenticatedIsRejected() throws Exception {
+        // Password guessing is throttled after 5 failures, even for the right password.
+        for (int i = 0; i < 5; i++) call(post("/api/auth/login"), null, Map.of("email", "hr@acme.test", "password", "wrong-pass"), 401);
+        call(post("/api/auth/login"), null, Map.of("email", "hr@acme.test", "password", "password123"), 429);
         call(get("/api/check-ins"), null, null, 401);
         call(get("/api/me/records"), "garbage", null, 401);
     }
