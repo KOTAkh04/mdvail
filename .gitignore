@@ -1,0 +1,12 @@
+# build output
+backend/target/
+backend/data/
+backend/src/main/resources/static/
+frontend/node_modules/
+frontend/dist/
+# local secrets
+.env
+*.log
+.DS_Store
+.idea/
+*.iml

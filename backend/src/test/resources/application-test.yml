@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:mindease-test;MODE=MySQL;DB_CLOSE_DELAY=-1
+mindease:
+  seed-demo-data: true
+  min-group-size: 2
+  platform-admin-emails: admin@mindease.test
+  ai:
+    provider: none
