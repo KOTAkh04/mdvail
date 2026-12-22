@@ -1,6 +1,6 @@
 # MindEase
 
-[![CI](https://github.com/KOTAkh04/stunning-octo-parakeet/actions/workflows/ci.yml/badge.svg)](https://github.com/KOTAkh04/stunning-octo-parakeet/actions/workflows/ci.yml)
+[![CI](https://github.com/KOTAkh04/mdvail/actions/workflows/ci.yml/badge.svg)](https://github.com/KOTAkh04/mdvail/actions/workflows/ci.yml)
 
 **An AI-assisted therapy recommendation platform that organizations offer their people as a wellness benefit.**
 
