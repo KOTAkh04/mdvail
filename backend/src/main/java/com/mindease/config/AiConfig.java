@@ -20,7 +20,9 @@ public class AiConfig {
     @Bean
     @Primary
     TextAnalyzer primaryAnalyzer(AppProperties props, RuleBasedAnalyzer rules) {
-        boolean hasKey = notBlank(System.getenv("ANTHROPIC_API_KEY")) || notBlank(System.getenv("ANTHROPIC_AUTH_TOKEN"));
+        // Anything that isn't a real key (blank, "none", "-") means: run offline.
+        String key = System.getenv("ANTHROPIC_API_KEY");
+        boolean hasKey = (key != null && key.trim().startsWith("sk-ant-")) || notBlank(System.getenv("ANTHROPIC_AUTH_TOKEN"));
         if ("claude".equalsIgnoreCase(props.ai().provider()) && hasKey) {
             log.info("Check-in analysis: Claude ({})", props.ai().model());
             return new ClaudeAnalyzer(props);

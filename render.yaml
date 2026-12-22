@@ -26,7 +26,7 @@ services:
       # Your email; it becomes the platform admin when it signs up.
       - key: MINDEASE_ADMIN_EMAILS
         sync: false
-      # Optional. Without it the offline analyzer is used.
+      # Optional. Leave blank (or type "none") to use the offline analyzer.
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: MINDEASE_MIN_GROUP_SIZE
